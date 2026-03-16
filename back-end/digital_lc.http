@@ -1,0 +1,6 @@
+@digital_lc_HostAddress = http://localhost:5155
+
+GET {{digital_lc_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

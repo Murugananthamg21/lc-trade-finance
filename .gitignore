@@ -1,0 +1,62 @@
+# =========================
+# Root Level
+# =========================
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+
+# =========================
+# Angular (front-end)
+# =========================
+front-end/node_modules/
+front-end/dist/
+front-end/.angular/
+front-end/.cache/
+front-end/.vscode/
+front-end/coverage/
+
+front-end/npm-debug.log*
+front-end/yarn-debug.log*
+front-end/yarn-error.log*
+
+# Environment files
+front-end/src/environments/*.local.ts
+
+# =========================
+# .NET Core (back-end)
+# =========================
+back-end/bin/
+back-end/obj/
+back-end/out/
+back-end/publish/
+
+# User-specific files
+back-end/*.user
+back-end/*.suo
+back-end/*.userosscache
+back-end/*.sln.docstates
+
+# Rider / VS Code / Visual Studio
+.vscode/
+.idea/
+*.code-workspace
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# OS Generated
+# =========================
+ehthumbs.db
+Desktop.ini
+
+# =========================
+# Secrets
+# =========================
+appsettings.Development.json
+secrets.json
