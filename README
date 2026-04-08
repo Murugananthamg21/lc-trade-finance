@@ -1,0 +1,61 @@
+This application is a Trade Finance Platform where:
+
+- Exporters create Letter of Credit (LC) requests
+- Banks review the requests and submit offers
+- Exporters select the best bank offer
+
+The system is role-based:
+- Exporters manage trade requests
+- Banks provide financial offers
+
+## 🔐 Roles and Their Usage
+
+The system uses role-based access control to manage functionality.
+
+### 1. EXPORTER
+Purpose:
+- Create Letter of Credit (LC)
+- Upload LC documents
+- View bank offers
+- Select the best bank
+
+Why needed:
+Exporter is the main user who initiates the trade and requires financing.
+
+---
+
+### 2. BANK
+Purpose:
+- View LC requests created by exporters
+- Analyze LC details
+- Submit financing offers
+
+Why needed:
+Banks compete to provide the best financial offer to exporters.
+
+---
+
+### 3. ADMIN 
+Purpose:
+- Manage users
+- Monitor system activity
+
+Why needed:
+To control and maintain the system 
+
+## 🔄 Role-Based Application Flow
+
+### Exporter Flow
+1. Register / Login
+2. Create LC Request
+3. Upload Documents
+4. Wait for Bank Offers
+5. View Offers
+6. Select Bank
+
+---
+
+### Bank Flow
+1. Register / Login
+2. View LC Requests
+3. Submit Offer

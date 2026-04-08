@@ -1,0 +1,143 @@
+<app-page-breadcrumb pageTitle="Create Loan" />
+<div class="create-loan-page space-y-6">
+    <section class="form-shell">
+        <div class="form-header">
+            <div>
+                <h2 class="form-title">Loan Application Details</h2>
+                <p class="form-copy">
+                    Fill in the exporter, importer, product, amount, and shipment details to create a new loan request.
+                </p>
+            </div>
+
+            <div class="form-actions">
+                <p-button label="Back" (onClick)="back()" icon="pi pi-arrow-circle-left" severity="secondary" [outlined]="true"
+                     />
+                <p-button label="Reset" icon="pi pi-refresh" severity="secondary" [outlined]="true"
+                    (onClick)="onReset()" />
+                <p-button label="Create Loan" icon="pi pi-check" (onClick)="onSubmit()" />
+            </div>
+        </div>
+
+        <form [formGroup]="createLoanForm" (ngSubmit)="onSubmit()" class="loan-form-grid">
+            <div class="field-block">
+                <label class="field-label" for="exporterId">Latter Of credit(LC) Number</label>
+                <input pInputText id="lcNumber" formControlName="lcNumber"
+                    placeholder="Enter Latter Of credit(LC) Number" class="w-full" />
+
+                @if (isInvalid('lcNumber')) {
+                <small class="field-error">Latter Of credit(LC) Number is required.</small>
+                }
+            </div>
+
+            <div class="field-block">
+                <label class="field-label" for="importerName">Importer Name</label>
+                <input pInputText id="importerName" formControlName="importerName" placeholder="Enter importer name"
+                    class="w-full" />
+                @if (isInvalid('importerName')) {
+                <small class="field-error">Importer name must contain at least 2 characters.</small>
+                }
+            </div>
+
+            <div class="field-block">
+                <label class="field-label" for="importerCountry">Importer Country</label>
+                <p-select inputId="importerCountry" formControlName="importerCountry" [options]="countryOptions"
+                    optionLabel="label" optionValue="value" placeholder="Select importer country" styleClass="w-full" />
+                @if (isInvalid('importerCountry')) {
+                <small class="field-error">Please select the importer country.</small>
+                }
+            </div>
+
+            <div class="field-block">
+                <label class="field-label" for="currency">Currency</label>
+                <p-select inputId="currency" formControlName="currency" [options]="currencyOptions" optionLabel="label"
+                    optionValue="value" placeholder="Select currency" styleClass="w-full" />
+                @if (isInvalid('currency')) {
+                <small class="field-error">Please choose a currency.</small>
+                }
+            </div>
+
+            <div class="field-block field-span-2">
+                <label class="field-label" for="productDescription">Product Description</label>
+                <textarea pTextarea id="productDescription" formControlName="productDescription" rows="4"
+                    placeholder="Describe the product or goods covered by this loan" class="w-full"></textarea>
+                @if (isInvalid('productDescription')) {
+                <small class="field-error">Product description must contain at least 10 characters.</small>
+                }
+            </div>
+
+            <div class="field-block">
+                <label class="field-label" for="amount">Amount</label>
+                <p-inputnumber inputId="amount" formControlName="amount" mode="currency"
+                    [currency]="formControls.currency.value || 'USD'" [min]="1" placeholder="Enter loan amount"
+                    styleClass="w-full" inputStyleClass="w-full" />
+                @if (isInvalid('amount')) {
+                <small class="field-error">Amount is required and must be greater than 0.</small>
+                }
+            </div>
+
+            <div class="field-block">
+                <label class="field-label" for="shipmentDate">Shipment Date</label>
+                <p-datepicker inputId="shipmentDate" formControlName="shipmentDate" [showIcon]="true" [showTime]="true"
+                    hourFormat="24" placeholder="Select shipment date and time" styleClass="w-full" appendTo="body" />
+                @if (isInvalid('shipmentDate')) {
+                <small class="field-error">Shipment date is required.</small>
+                }
+            </div>
+
+            <div class="field-block">
+                <label class="field-label" for="expiryDate">Expiry Date</label>
+                <p-datepicker inputId="expiryDate" formControlName="expiryDate" [showIcon]="true" [showTime]="true"
+                    hourFormat="24" placeholder="Select expiry date and time" styleClass="w-full" appendTo="body" />
+                @if (isInvalid('expiryDate')) {
+                <small class="field-error">Expiry date is required.</small>
+                }
+            </div>
+
+            <div class="field-block">
+                <label class="field-label" for="lcDocument">Upload LC Document</label>
+                <input #lcDocumentInput id="lcDocument" type="file" class="file-input"
+                    (change)="onFileSelected($event, 'lcDocument')" />
+                @if (formControls.lcDocument.value; as selectedLcDocument) {
+                <small class="field-hint">{{ selectedLcDocument.name }}</small>
+                }
+            </div>
+
+            <div class="field-block">
+                <label class="field-label" for="invoiceDocument">Upload Invoice</label>
+                <input #invoiceDocumentInput id="invoiceDocument" type="file" class="file-input"
+                    (change)="onFileSelected($event, 'invoiceDocument')" />
+                @if (formControls.invoiceDocument.value; as selectedInvoiceDocument) {
+                <small class="field-hint">{{ selectedInvoiceDocument.name }}</small>
+                }
+            </div>
+
+            <div class="field-block field-span-2">
+                <label class="field-label" for="supportingDocuments">Upload Supporting Docs</label>
+                <input #supportingDocumentsInput id="supportingDocuments" type="file" class="file-input" multiple
+                    (change)="onFileSelected($event, 'supportingDocuments')" />
+                @if (supportingDocumentCount) {
+                <small class="field-hint">
+                    {{ supportingDocumentCount }} file(s) selected
+                </small>
+                }
+            </div>
+        </form>
+
+        @if (createLoanForm.hasError('invalidDateRange') && (formControls.expiryDate.touched ||
+        formControls.shipmentDate.touched)) {
+        <div class="form-alert">
+            Expiry date must be later than or equal to shipment date.
+        </div>
+        }
+
+        @if (submittedPayload) {
+        <section class="payload-card">
+            <div class="payload-header">
+                <h3 class="payload-title">Generated Payload</h3>
+                <span class="payload-badge">Reactive Form</span>
+            </div>
+            <pre class="payload-preview">{{ submittedPayload | json }}</pre>
+        </section>
+        }
+    </section>
+</div>

@@ -6,6 +6,7 @@ import { DropdownItemComponent } from '../../ui/dropdown/dropdown-item/dropdown-
 
 @Component({
   selector: 'app-notification-dropdown',
+  standalone: true,
   templateUrl: './notification-dropdown.component.html',
   imports:[CommonModule,RouterModule,DropdownComponent,DropdownItemComponent]
 })

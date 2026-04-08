@@ -1,0 +1,65 @@
+<app-page-breadcrumb pageTitle="Home" />
+
+<section class="dashboard-shell">
+  <div class="dashboard-hero">
+    <div>
+      <p class="eyebrow">Bank Overview</p>
+      <h1 class="hero-title">Stay on top of every loan offer</h1>
+      <p class="hero-copy">
+        Track total offered loans, accepted loans, rejected loans, and the monthly offer trend.
+      </p>
+    </div>
+
+    <div class="hero-actions">
+      <a class="hero-link primary" routerLink="/bank/loan-list">View Loan Requests</a>
+      <a class="hero-link secondary" routerLink="/bank/loan-offers">View Offered Loans</a>
+    </div>
+  </div>
+
+  <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <article class="summary-card total-card">
+      <span class="summary-label">Total Offered Loans</span>
+      <strong class="summary-value">{{ summary.totalOfferedLoans }}</strong>
+      <p class="summary-meta">All loan offers submitted by this bank.</p>
+    </article>
+
+    <article class="summary-card accepted-card">
+      <span class="summary-label">Accepted Loans</span>
+      <strong class="summary-value">{{ summary.acceptedLoans }}</strong>
+      <p class="summary-meta">Offers accepted by exporters.</p>
+    </article>
+
+    <article class="summary-card rejected-card">
+      <span class="summary-label">Rejected Loans</span>
+      <strong class="summary-value">{{ summary.rejectedLoans }}</strong>
+      <p class="summary-meta">Offers that were not selected.</p>
+    </article>
+  </section>
+
+  <section class="chart-card">
+    <div class="chart-header">
+      <div>
+        <p class="chart-kicker">Monthly Trend</p>
+        <h2 class="chart-title">Offered loans count</h2>
+        <p class="chart-copy">Last 6 months of bank offer activity.</p>
+      </div>
+      <span class="chart-status">{{ isLoading ? 'Loading...' : 'Updated' }}</span>
+    </div>
+
+    <div class="chart-wrapper">
+      <apx-chart
+        [series]="series"
+        [chart]="chart"
+        [xaxis]="xaxis"
+        [yaxis]="yaxis"
+        [plotOptions]="plotOptions"
+        [dataLabels]="dataLabels"
+        [stroke]="stroke"
+        [grid]="grid"
+        [fill]="fill"
+        [tooltip]="tooltip"
+        [colors]="colors"
+      ></apx-chart>
+    </div>
+  </section>
+</section>

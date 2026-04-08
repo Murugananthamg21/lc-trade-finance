@@ -3,9 +3,14 @@
   <h3 class="mb-5 text-lg font-semibold text-gray-800 dark:text-white/90 lg:mb-7">
     Profile
   </h3>
-  <div class="space-y-6">
-    <div><app-user-meta-card/></div>
-    <div><app-user-info-card/></div>
-    <div><app-user-address-card/></div>
-  </div>
+  @if (isLoading) {
+    <p class="text-sm text-gray-500 dark:text-gray-400">Loading profile information...</p>
+  } @else if (currentUserProfile) {
+    <div class="space-y-6">
+      <div><app-user-meta-card [user]="currentUserProfile" /></div>
+      <div><app-user-info-card [user]="currentUserProfile" /></div>
+    </div>
+  } @else {
+    <p class="text-sm text-gray-500 dark:text-gray-400">No profile information found for the current user.</p>
+  }
 </div>

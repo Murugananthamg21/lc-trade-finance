@@ -1,6 +1,7 @@
 ﻿using digital_lc.Data;
 using digital_lc.Data.Repository;
 using digital_lc.Options;
+using digital_lc.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.ResponseCompression;
@@ -10,6 +11,8 @@ using Microsoft.OpenApi.Models;
 using SNAP_AI.Core.Helpers.FIleUpload;
 using System.Text;
 using System.Text.Json;
+using Microsoft.AspNetCore.ResponseCompression;
+using System.IO.Compression;
 
 namespace digital_lc;
 
@@ -32,6 +35,15 @@ public static class ServiceExtension
             options.Providers.Add<GzipCompressionProvider>();
         });
 
+        services.Configure<BrotliCompressionProviderOptions>(options =>
+        {
+            options.Level = CompressionLevel.Fastest;
+        });
+
+        services.Configure<GzipCompressionProviderOptions>(options =>
+        {
+            options.Level = CompressionLevel.Fastest;
+        });
 
         services.AddControllers()
               .AddNewtonsoftJson(options =>
@@ -133,8 +145,10 @@ public static class ServiceExtension
             {
                 ValidateIssuerSigningKey = true,
                 IssuerSigningKey = new SymmetricSecurityKey(key),
-                ValidateIssuer = false,
-                ValidateAudience = false,
+                ValidateIssuer = true,
+                ValidIssuer = appSettings.Issuer,
+                ValidateAudience = true,
+                ValidAudiences = new[] { appSettings.Audience },
                 ValidateLifetime = true,
             };
             x.Events = new JwtBearerEvents
@@ -176,11 +190,11 @@ public static class ServiceExtension
 
         services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         services.AddScoped<IFileUpload, FileUpload>();
+        services.AddScoped<ICurrentUser, CurrentUser>();
     }
     #endregion
 
     // DB Initializer
-
 
     public static void DBInitialize(IServiceProvider services)
     {

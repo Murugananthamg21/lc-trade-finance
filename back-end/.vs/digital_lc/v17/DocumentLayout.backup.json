@@ -1,12 +1,53 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\COLLEGE-Projects\\project-1\\digital_lc\\",
-  "Documents": [],
+  "WorkspaceRootPath": "D:\\COLLEGE-Projects\\project-1\\lc-trade-finance\\back-end\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8F0F13BF-54FF-47AB-9A9D-445606043939}|digital_lc.csproj|d:\\college-projects\\project-1\\lc-trade-finance\\back-end\\controllers\\bankoffercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F0F13BF-54FF-47AB-9A9D-445606043939}|digital_lc.csproj|solutionrelative:controllers\\bankoffercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F0F13BF-54FF-47AB-9A9D-445606043939}|digital_lc.csproj|d:\\college-projects\\project-1\\lc-trade-finance\\back-end\\controllers\\lccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F0F13BF-54FF-47AB-9A9D-445606043939}|digital_lc.csproj|solutionrelative:controllers\\lccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BankOfferController.cs",
+              "DocumentMoniker": "D:\\COLLEGE-Projects\\project-1\\lc-trade-finance\\back-end\\Controllers\\BankOfferController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BankOfferController.cs",
+              "ToolTip": "D:\\COLLEGE-Projects\\project-1\\lc-trade-finance\\back-end\\Controllers\\BankOfferController.cs",
+              "RelativeToolTip": "Controllers\\BankOfferController.cs",
+              "ViewState": "AgIAAOkAAAAAAAAAAAAkwO8AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T18:00:49.916Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LcController.cs",
+              "DocumentMoniker": "D:\\COLLEGE-Projects\\project-1\\lc-trade-finance\\back-end\\Controllers\\LcController.cs",
+              "RelativeDocumentMoniker": "Controllers\\LcController.cs",
+              "ToolTip": "D:\\COLLEGE-Projects\\project-1\\lc-trade-finance\\back-end\\Controllers\\LcController.cs",
+              "RelativeToolTip": "Controllers\\LcController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T18:00:48.227Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,908 @@
+{
+  "Version": 1,
+  "ManifestType": "Build",
+  "Endpoints": [
+    {
+      "Route": "uploads/251bb427-e336-4feb-8431-4b2fcd8b75d5.pdf",
+      "AssetFile": "uploads/251bb427-e336-4feb-8431-4b2fcd8b75d5.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/251bb427-e336-4feb-8431-4b2fcd8b75d5.puhumolgfr.pdf",
+      "AssetFile": "uploads/251bb427-e336-4feb-8431-4b2fcd8b75d5.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/251bb427-e336-4feb-8431-4b2fcd8b75d5.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/32bcdde0-4ec4-4b81-a087-978e677b18ad.pdf",
+      "AssetFile": "uploads/32bcdde0-4ec4-4b81-a087-978e677b18ad.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/32bcdde0-4ec4-4b81-a087-978e677b18ad.puhumolgfr.pdf",
+      "AssetFile": "uploads/32bcdde0-4ec4-4b81-a087-978e677b18ad.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/32bcdde0-4ec4-4b81-a087-978e677b18ad.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/42291082-e952-4037-99f5-a3c9efd21935.pdf",
+      "AssetFile": "uploads/42291082-e952-4037-99f5-a3c9efd21935.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/42291082-e952-4037-99f5-a3c9efd21935.puhumolgfr.pdf",
+      "AssetFile": "uploads/42291082-e952-4037-99f5-a3c9efd21935.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/42291082-e952-4037-99f5-a3c9efd21935.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/4a91113c-55bc-4bb0-8cdb-25326af5e9de.pdf",
+      "AssetFile": "uploads/4a91113c-55bc-4bb0-8cdb-25326af5e9de.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/4a91113c-55bc-4bb0-8cdb-25326af5e9de.puhumolgfr.pdf",
+      "AssetFile": "uploads/4a91113c-55bc-4bb0-8cdb-25326af5e9de.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/4a91113c-55bc-4bb0-8cdb-25326af5e9de.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/819a58af-e0fb-41bd-8af4-5cfa423b4d1e.pdf",
+      "AssetFile": "uploads/819a58af-e0fb-41bd-8af4-5cfa423b4d1e.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/819a58af-e0fb-41bd-8af4-5cfa423b4d1e.puhumolgfr.pdf",
+      "AssetFile": "uploads/819a58af-e0fb-41bd-8af4-5cfa423b4d1e.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/819a58af-e0fb-41bd-8af4-5cfa423b4d1e.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/83bf3cac-a78c-4f38-9758-8b790a583887.pdf",
+      "AssetFile": "uploads/83bf3cac-a78c-4f38-9758-8b790a583887.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/83bf3cac-a78c-4f38-9758-8b790a583887.puhumolgfr.pdf",
+      "AssetFile": "uploads/83bf3cac-a78c-4f38-9758-8b790a583887.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/83bf3cac-a78c-4f38-9758-8b790a583887.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/85b46999-2273-430a-80fb-ca9a8c007900.pdf",
+      "AssetFile": "uploads/85b46999-2273-430a-80fb-ca9a8c007900.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/85b46999-2273-430a-80fb-ca9a8c007900.puhumolgfr.pdf",
+      "AssetFile": "uploads/85b46999-2273-430a-80fb-ca9a8c007900.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/85b46999-2273-430a-80fb-ca9a8c007900.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/87bfba8f-c7bc-4f57-bafa-c787f75ba56e.pdf",
+      "AssetFile": "uploads/87bfba8f-c7bc-4f57-bafa-c787f75ba56e.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/87bfba8f-c7bc-4f57-bafa-c787f75ba56e.puhumolgfr.pdf",
+      "AssetFile": "uploads/87bfba8f-c7bc-4f57-bafa-c787f75ba56e.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/87bfba8f-c7bc-4f57-bafa-c787f75ba56e.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/9bba569a-eda3-4a43-92d9-39ae848ba14d.pdf",
+      "AssetFile": "uploads/9bba569a-eda3-4a43-92d9-39ae848ba14d.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/9bba569a-eda3-4a43-92d9-39ae848ba14d.puhumolgfr.pdf",
+      "AssetFile": "uploads/9bba569a-eda3-4a43-92d9-39ae848ba14d.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:26:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/9bba569a-eda3-4a43-92d9-39ae848ba14d.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/cacdf390-2139-431b-a5e1-94f3cd497d6a.pdf",
+      "AssetFile": "uploads/cacdf390-2139-431b-a5e1-94f3cd497d6a.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/cacdf390-2139-431b-a5e1-94f3cd497d6a.puhumolgfr.pdf",
+      "AssetFile": "uploads/cacdf390-2139-431b-a5e1-94f3cd497d6a.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/cacdf390-2139-431b-a5e1-94f3cd497d6a.pdf"
+        }
+      ]
+    },
+    {
+      "Route": "uploads/e7402bb7-27e2-49ec-baa1-822e2dfa5c02.pdf",
+      "AssetFile": "uploads/e7402bb7-27e2-49ec-baa1-822e2dfa5c02.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/e7402bb7-27e2-49ec-baa1-822e2dfa5c02.puhumolgfr.pdf",
+      "AssetFile": "uploads/e7402bb7-27e2-49ec-baa1-822e2dfa5c02.pdf",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "341056"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/pdf"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 08 Apr 2026 16:27:53 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "puhumolgfr"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-H8Rrg4Y5q2SfnCXYsMJ80kdx9kqXm6ixTJwQN1xDWEs="
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/e7402bb7-27e2-49ec-baa1-822e2dfa5c02.pdf"
+        }
+      ]
+    }
+  ]
+}

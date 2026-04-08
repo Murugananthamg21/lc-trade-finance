@@ -1,0 +1,247 @@
+<app-page-breadcrumb pageTitle="Loan List" />
+
+<section class="loan-list-page">
+  <div class="page-hero">
+    <div>
+      <p class="eyebrow">Bank Review Desk</p>
+      <h1 class="page-title">Trade finance applications</h1>
+      <p class="page-copy">
+        Review each LC request as a card on the left and narrow the list with filters on the right.
+      </p>
+    </div>
+
+    <div class="hero-stats">
+      <article class="stat-card">
+        <span class="stat-label">Visible Records</span>
+        <strong class="stat-value">{{ filteredLoans.length }}</strong>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Visible Value</span>
+        <strong class="stat-value">{{ totalLoanAmount | currency : 'USD' : 'symbol' : '1.0-0' }}</strong>
+      </article>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="cards-panel">
+      @if (isLoading) {
+        <div class="empty-state">
+          <h3>Loading loan requests...</h3>
+          <p>Please wait while the applications are being fetched.</p>
+        </div>
+      } @else if (filteredLoans.length) {
+        <div class="loan-cards">
+          @for (loan of filteredLoans; track trackByLoanId($index, loan)) {
+            <article class="loan-card">
+              <div class="card-header">
+                <div>
+                  <p class="card-label">LC Number</p>
+                  <h3 class="card-title">{{ loan.lcNumber || 'LC Number Pending' }}</h3>
+                  <p class="card-subtitle">{{ loan.importerName }} | {{ loan.importerCountry }}</p>
+                </div>
+
+                <span class="status-pill" [class]="getStatusClass(loan.status)">
+                  {{ loan.status }}
+                </span>
+              </div>
+
+              <div class="amount-row">
+                <div>
+                  <p class="card-label">Importer</p>
+                  <div class="compact-value">{{ loan.importerName }}</div>
+                </div>
+
+                <div>
+                  <p class="card-label">Exporter</p>
+                  <div class="compact-value">{{ loan.exporterName || '-' }}</div>
+                </div>
+              </div>
+
+              <div class="detail-grid">
+                <div class="detail-item">
+                  <span class="detail-label">Company</span>
+                  <span class="detail-value">{{ loan.companyName || '-' }}</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">IEC Code</span>
+                  <span class="detail-value">{{ loan.iecCode || '-' }}</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Amount</span>
+                  <span class="detail-value">
+                    {{ loan.amount | currency : loan.currency : 'symbol' : '1.0-0' }}
+                  </span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Currency</span>
+                  <span class="detail-value">{{ loan.currency }}</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Shipment Date</span>
+                  <span class="detail-value">{{ loan.shipmentDate | date : 'dd MMM yyyy' }}</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Expiry Date</span>
+                  <span class="detail-value">{{ loan.expiryDate | date : 'dd MMM yyyy' }}</span>
+                </div>
+
+                <div class="detail-item detail-item-wide">
+                  <span class="detail-label">Product Description</span>
+                  <span class="detail-value">{{ loan.productDescription }}</span>
+                </div>
+
+                <div class="detail-item detail-item-wide">
+                  <span class="detail-label">Created At</span>
+                  <span class="detail-value">{{ loan.createdAt | date : 'dd MMM yyyy, hh:mm a' }}</span>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="view-loan-button" (click)="viewLoan(loan.id)">
+                  View Loan
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <h3>No matching loan requests</h3>
+          <p>Try changing the filters on the right side to show more results.</p>
+        </div>
+      }
+    </div>
+
+    <aside class="filters-panel">
+      <div class="filters-card">
+        <div class="filters-header">
+          <div>
+            <p class="eyebrow">Filters</p>
+            <h2>Refine the loan cards</h2>
+          </div>
+
+          <button
+            type="button"
+            class="reset-button"
+            (click)="resetFilters()"
+            [disabled]="!hasActiveFilters"
+          >
+            Reset
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <label for="search">Search</label>
+          <input
+            id="search"
+            type="text"
+            [(ngModel)]="filters.search"
+            (ngModelChange)="applyFilters()"
+            placeholder="Name, country, product, status..."
+          />
+        </div>
+
+        <div class="filter-group">
+          <label for="status">Status</label>
+          <select id="status" [(ngModel)]="filters.status" (ngModelChange)="applyFilters()">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="currency">Currency</label>
+          <select id="currency" [(ngModel)]="filters.currency" (ngModelChange)="applyFilters()">
+            <option value="">All Currencies</option>
+            @for (currency of availableCurrencies; track currency) {
+              <option [value]="currency">{{ currency }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-group">
+            <label for="minAmount">Min Amount</label>
+            <input
+              id="minAmount"
+              type="number"
+              min="0"
+              [(ngModel)]="filters.minAmount"
+              (ngModelChange)="applyFilters()"
+              placeholder="0"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label for="maxAmount">Max Amount</label>
+            <input
+              id="maxAmount"
+              type="number"
+              min="0"
+              [(ngModel)]="filters.maxAmount"
+              (ngModelChange)="applyFilters()"
+              placeholder="50000"
+            />
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3>Shipment Date</h3>
+          <div class="filter-row">
+            <div class="filter-group">
+              <label for="shipmentFrom">From</label>
+              <input
+                id="shipmentFrom"
+                type="date"
+                [(ngModel)]="filters.shipmentFrom"
+                (ngModelChange)="applyFilters()"
+              />
+            </div>
+
+            <div class="filter-group">
+              <label for="shipmentTo">To</label>
+              <input
+                id="shipmentTo"
+                type="date"
+                [(ngModel)]="filters.shipmentTo"
+                (ngModelChange)="applyFilters()"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3>Expiry Date</h3>
+          <div class="filter-row">
+            <div class="filter-group">
+              <label for="expiryFrom">From</label>
+              <input
+                id="expiryFrom"
+                type="date"
+                [(ngModel)]="filters.expiryFrom"
+                (ngModelChange)="applyFilters()"
+              />
+            </div>
+
+            <div class="filter-group">
+              <label for="expiryTo">To</label>
+              <input
+                id="expiryTo"
+                type="date"
+                [(ngModel)]="filters.expiryTo"
+                (ngModelChange)="applyFilters()"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

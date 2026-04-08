@@ -6,7 +6,7 @@ public class PasswordHasher
     // Method to hash the password
     public static string HashPassword(string password)
     {
-        return BCrypt.HashPassword(password);
+        return BCrypt.HashPassword(password, workFactor: 10);
     }
 
     // Method to validate if the entered password matches the hashed password

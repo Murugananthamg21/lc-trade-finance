@@ -41,6 +41,16 @@ public static class BankOffersMap
 
             entity.Property(e => e.CreatedAt)
                 .HasColumnName("created_at");
+
+            entity.HasOne(e => e.LcRequest)
+                 .WithMany()
+                 .HasForeignKey(e => e.LcRequestId)
+                 .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.User)
+                 .WithMany()
+                 .HasForeignKey(e => e.BankId)
+                 .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

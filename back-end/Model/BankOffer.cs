@@ -11,4 +11,8 @@ public class BankOffer
     public DateTime ValidUntil { get; set; }
     public string Status { get; set; }
     public DateTime CreatedAt { get; set; }
+
+    public LcRequest LcRequest { get; set; }
+
+    public Users User { get; set; }
 }

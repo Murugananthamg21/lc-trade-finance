@@ -1,0 +1,110 @@
+<app-page-breadcrumb pageTitle="Loan Applications" />
+<div class="space-y-6">
+    <section class="loan-table-shell">
+        <div class="loan-table-header">
+            <div>
+                <h2 class="section-title">Loan Application List</h2>
+                <p class="section-copy">Track exporter requests with quick search, sorting, paging, and delete actions.
+                </p>
+            </div>
+
+            <div class="header-actions">
+                <div class="form-actions">
+                    <p-button label="Reset" icon="pi pi-refresh" severity="secondary" [outlined]="true"
+                        (onClick)="resetFilters()" />
+                    <p-button label="Add" icon="pi pi-plus-circle" (onClick)="addLoan()" />
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-grid">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Search</mat-label>
+                <input matInput [(ngModel)]="filters.search" (ngModelChange)="applyFilters()"
+                    placeholder="Search by importer, country, product, currency..." />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Status</mat-label>
+                <mat-select [(ngModel)]="filters.status" (selectionChange)="applyFilters()">
+                    @for (status of statuses; track status) {
+                    <mat-option [value]="status">{{ status }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="table-frame">
+            <table mat-table [dataSource]="dataSource" matSort class="loan-table">
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                    <td mat-cell *matCellDef="let row">
+                        <p-button icon="pi pi-trash" severity="danger" [text]="true" [rounded]="true"
+                            [disabled]="deletingLoanId === row.id" [loading]="deletingLoanId === row.id"
+                            (onClick)="deleteLoan(row.id)" ariaLabel="Delete loan request" />
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="importerName">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Importer</th>
+                    <td mat-cell *matCellDef="let row">{{ row.importerName }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="importerCountry">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Country</th>
+                    <td mat-cell *matCellDef="let row">{{ row.importerCountry }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="productDescription">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Product</th>
+                    <td mat-cell *matCellDef="let row">
+                        <div class="product-cell">
+                            {{ row.productDescription }}
+                        </div>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="amount">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Amount</th>
+                    <td mat-cell *matCellDef="let row">
+                        {{ row.amount | currency: row.currency : 'symbol' : '1.0-0' }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="shipmentDate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Shipment Date</th>
+                    <td mat-cell *matCellDef="let row">{{ row.shipmentDate | date: 'dd MMM yyyy' }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="expiryDate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Expiry Date</th>
+                    <td mat-cell *matCellDef="let row">{{ row.expiryDate | date: 'dd MMM yyyy' }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+                    <td mat-cell *matCellDef="let row">
+                        <span class="status-pill" [class]="getStatusClass(row.status)">{{ row.status }}</span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="createdAt">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Created At</th>
+                    <td mat-cell *matCellDef="let row">{{ row.createdAt | date: 'dd MMM yyyy, hh:mm a' }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+                <tr class="mat-mdc-row" *matNoDataRow>
+                    <td class="mat-mdc-cell no-data" [attr.colspan]="displayedColumns.length">
+                        {{ isLoading ? 'Loading loan requests...' : 'No loan requests match the selected search or
+                        filters.' }}
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons
+            aria-label="Loan application pagination" />
+    </section>
+</div>

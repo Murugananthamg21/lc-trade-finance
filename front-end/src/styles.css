@@ -1,7 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap")
 layer(base);
 
+@import "@angular/material/prebuilt-themes/azure-blue.css";
 @import "tailwindcss";
+@import "ngx-toastr/toastr";
+@import "primeicons/primeicons.css";
 @import "swiper/css/bundle";
 
 @custom-variant dark (&:is(.dark *));
@@ -799,6 +802,20 @@ span.flatpickr-weekday,
 
 .simplebar-scrollbar.simplebar-visible:before {
   @apply opacity-100;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+
+.mat-mdc-paginator,
+.mat-mdc-table,
+.mat-mdc-text-field-wrapper,
+.mat-mdc-select-panel,
+.mat-mdc-menu-panel {
+  font-family: var(--font-outfit);
 }
 
 /* Code Editor */

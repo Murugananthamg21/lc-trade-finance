@@ -1,124 +1,177 @@
 import { Routes } from '@angular/router';
-import { EcommerceComponent } from './pages/dashboard/ecommerce/ecommerce.component';
+import { authGuard } from './shared/guards/auth.guard';
 import { ProfileComponent } from './pages/profile/profile.component';
-import { FormElementsComponent } from './pages/forms/form-elements/form-elements.component';
-import { BasicTablesComponent } from './pages/tables/basic-tables/basic-tables.component';
-import { BlankComponent } from './pages/blank/blank.component';
 import { NotFoundComponent } from './pages/other-page/not-found/not-found.component';
 import { AppLayoutComponent } from './shared/layout/app-layout/app-layout.component';
-import { InvoicesComponent } from './pages/invoices/invoices.component';
-import { LineChartComponent } from './pages/charts/line-chart/line-chart.component';
-import { BarChartComponent } from './pages/charts/bar-chart/bar-chart.component';
-import { AlertsComponent } from './pages/ui-elements/alerts/alerts.component';
-import { AvatarElementComponent } from './pages/ui-elements/avatar-element/avatar-element.component';
-import { BadgesComponent } from './pages/ui-elements/badges/badges.component';
-import { ButtonsComponent } from './pages/ui-elements/buttons/buttons.component';
-import { ImagesComponent } from './pages/ui-elements/images/images.component';
-import { VideosComponent } from './pages/ui-elements/videos/videos.component';
 import { SignInComponent } from './pages/auth-pages/sign-in/sign-in.component';
 import { SignUpComponent } from './pages/auth-pages/sign-up/sign-up.component';
-import { CalenderComponent } from './pages/calender/calender.component';
+import { LoanListComponent } from './exporter/loan-list/loan-list.component';
+import { AddComponent } from './exporter/loan-list/add/add.component';
+import { DashboardComponent } from './exporter/dashboard/dashboard.component';
+import { AdminDashboardComponent } from './admin/admin-dashboard/admin-dashboard.component';
+import { ExportersComponent } from './admin/exporters/exporters.component';
+import { FinanciersComponent } from './admin/financiers/financiers.component';
+import { AcceptedOffersComponent } from './admin/accepted-offers/accepted-offers.component';
+import { LoanOffersComponent } from './exporter/loan-offers/loan-offers.component';
+import { OffersAcceptedComponent } from './exporter/offers-accepted/offers-accepted.component';
+import { FinancierDashboardComponent } from './financier/financier-dashboard/financier-dashboard.component';
+import { FinancierLoanListComponent } from './financier/financier-loan-list/financier-loan-list.component';
+import { FinancierLoanDetailsComponent } from './financier/financier-loan-details/financier-loan-details.component';
+import { FinancierLoanOffersComponent } from './financier/financier-loan-offers/financier-loan-offers.component';
+import { FinancierOffersAcceptedComponent } from './financier/financier-offers-accepted/financier-offers-accepted.component';
 
 export const routes: Routes = [
+
+  // DEFAULT
   {
-    path:'',
-    component:AppLayoutComponent,
-    children:[
+    path: '',
+    redirectTo: 'signin',
+    pathMatch: 'full'
+  },
+
+  // AUTH ROUTES
+  {
+    path: 'signin',
+    component: SignInComponent,
+    title: 'Sign In'
+  },
+  {
+    path: 'signup',
+    component: SignUpComponent,
+    title: 'Sign Up'
+  },
+
+  // EXPORTER MODULE
+  {
+    path: 'exporter',
+    component: AppLayoutComponent,
+    canActivate: [authGuard],
+    data: { roles: ['Exporter'] },
+    children: [
+
       {
-        path: '',
-        component: EcommerceComponent,
-        pathMatch: 'full',
-        title:
-          'Angular Ecommerce Dashboard | TailAdmin - Angular Admin Dashboard Template',
+        path: 'dashboard',
+        component: DashboardComponent,
+        title: 'Exporter Dashboard'
+      },
+
+      {
+        path: 'profile',
+        component: ProfileComponent,
+        title: 'Exporter Profile'
       },
       {
-        path:'calendar',
-        component:CalenderComponent,
-        title:'Angular Calender | TailAdmin - Angular Admin Dashboard Template'
+        path: 'loan-list',
+        component: LoanListComponent,
+        title: 'Loan List'
       },
       {
-        path:'profile',
-        component:ProfileComponent,
-        title:'Angular Profile Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        path: 'create',
+        component: AddComponent,
+        title: 'Create Loan'
       },
       {
-        path:'form-elements',
-        component:FormElementsComponent,
-        title:'Angular Form Elements Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        path: ':id/edit',
+        component: AddComponent,
+        title: 'Edit Loan'
       },
       {
-        path:'basic-tables',
-        component:BasicTablesComponent,
-        title:'Angular Basic Tables Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        path: 'loan-offers',
+        component: LoanOffersComponent,
+        title: 'Loan Offers'
       },
       {
-        path:'blank',
-        component:BlankComponent,
-        title:'Angular Blank Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
-      // support tickets
-      {
-        path:'invoice',
-        component:InvoicesComponent,
-        title:'Angular Invoice Details Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
-      {
-        path:'line-chart',
-        component:LineChartComponent,
-        title:'Angular Line Chart Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
-      {
-        path:'bar-chart',
-        component:BarChartComponent,
-        title:'Angular Bar Chart Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
-      {
-        path:'alerts',
-        component:AlertsComponent,
-        title:'Angular Alerts Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
-      {
-        path:'avatars',
-        component:AvatarElementComponent,
-        title:'Angular Avatars Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
-      {
-        path:'badge',
-        component:BadgesComponent,
-        title:'Angular Badges Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
-      {
-        path:'buttons',
-        component:ButtonsComponent,
-        title:'Angular Buttons Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
-      {
-        path:'images',
-        component:ImagesComponent,
-        title:'Angular Images Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
-      {
-        path:'videos',
-        component:VideosComponent,
-        title:'Angular Videos Dashboard | TailAdmin - Angular Admin Dashboard Template'
-      },
+        path: 'offers-accepted',
+        component: OffersAcceptedComponent,
+        title: 'Accepted Offers'
+      }
     ]
   },
-  // auth pages
+
+  // BANK MODULE
   {
-    path:'signin',
-    component:SignInComponent,
-    title:'Angular Sign In Dashboard | TailAdmin - Angular Admin Dashboard Template'
+    path: 'bank',
+    component: AppLayoutComponent,
+    canActivate: [authGuard],
+    data: { roles: ['Bank'] },
+    children: [
+
+      {
+        path: 'dashboard',
+        component: FinancierDashboardComponent,
+        title: 'Bank Dashboard'
+      },
+
+      {
+        path: 'profile',
+        component: ProfileComponent,
+        title: 'Bank Profile'
+      },
+
+      {
+        path: 'loan-list',
+        component: FinancierLoanListComponent,
+        title: 'Loan List'
+      },
+      {
+        path: 'loan-details/:id',
+        component: FinancierLoanDetailsComponent,
+        title: 'Loan Details'
+      },
+      {
+        path: 'loan-offers',
+        component: FinancierLoanOffersComponent,
+        title: 'Loan Offers'
+      },
+      {
+        path: 'offers-accepted',
+        component: FinancierOffersAcceptedComponent,
+        title: 'Accepted Offers'
+      }
+
+    ]
   },
+
+  // ADMIN MODULE
   {
-    path:'signup',
-    component:SignUpComponent,
-    title:'Angular Sign Up Dashboard | TailAdmin - Angular Admin Dashboard Template'
+    path: 'admin',
+    component: AppLayoutComponent,
+    canActivate: [authGuard],
+    data: { roles: ['Admin'] },
+    children: [
+
+      {
+        path: 'dashboard',
+        component: AdminDashboardComponent,
+        title: 'Admin Dashboard'
+      },
+
+      {
+        path: 'exporters-list',
+        component: ExportersComponent,
+        title: 'Exporters List'
+      },
+
+      {
+        path: 'financiers-list',
+        component: FinanciersComponent,
+        title: 'Financiers List'
+      },
+
+      {
+        path: 'accepted-offers',
+        component: AcceptedOffersComponent,
+        title: 'Accepted Offers'
+      }
+
+    ]
   },
-  // error pages
+
+  // 404
   {
-    path:'**',
-    component:NotFoundComponent,
-    title:'Angular NotFound Dashboard | TailAdmin - Angular Admin Dashboard Template'
-  },
+    path: '**',
+    component: NotFoundComponent,
+    title: 'Not Found'
+  }
+
 ];

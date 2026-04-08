@@ -1,0 +1,171 @@
+.create-loan-page {
+  width: 100%;
+}
+
+.form-shell {
+  background:
+    radial-gradient(circle at top right, rgba(70, 95, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border: 1px solid color-mix(in srgb, var(--color-gray-200) 88%, white);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-theme-md);
+  padding: 1.5rem;
+}
+
+.form-header {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.form-title {
+  color: var(--color-gray-900);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.form-copy {
+  color: var(--color-gray-500);
+  margin: 0.4rem 0 0;
+  max-width: 46rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.loan-form-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field-label {
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field-error {
+  color: var(--color-error-600);
+  font-size: 0.8125rem;
+}
+
+.field-hint {
+  color: var(--color-gray-500);
+  font-size: 0.8125rem;
+}
+
+.file-input {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px dashed var(--color-gray-300);
+  border-radius: 0.9rem;
+  color: var(--color-gray-700);
+  cursor: pointer;
+  font-family: var(--font-outfit);
+  padding: 0.8rem 0.95rem;
+}
+
+.file-input:focus {
+  border-color: var(--color-brand-400);
+  outline: 2px solid color-mix(in srgb, var(--color-brand-400) 20%, transparent);
+  outline-offset: 2px;
+}
+
+.form-alert {
+  background: var(--color-warning-50);
+  border: 1px solid var(--color-warning-200);
+  border-radius: 1rem;
+  color: var(--color-warning-700);
+  margin-top: 1.25rem;
+  padding: 0.875rem 1rem;
+}
+
+.payload-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 1.25rem;
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+
+.payload-header {
+  align-items: center;
+  border-bottom: 1px solid var(--color-gray-200);
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+}
+
+.payload-title {
+  color: var(--color-gray-900);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.payload-badge {
+  background: var(--color-brand-50);
+  border-radius: 999px;
+  color: var(--color-brand-700);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.7rem;
+}
+
+.payload-preview {
+  color: var(--color-gray-800);
+  font-family: Consolas, monospace;
+  font-size: 0.875rem;
+  margin: 0;
+  overflow-x: auto;
+  padding: 1.25rem;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-inputnumber,
+:host ::ng-deep .p-datepicker,
+:host ::ng-deep .p-select {
+  width: 100%;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-inputnumber-input,
+:host ::ng-deep .p-datepicker-input,
+:host ::ng-deep .p-select-label {
+  font-family: var(--font-outfit);
+}
+
+:host ::ng-deep .p-button {
+  font-family: var(--font-outfit);
+}
+
+@media (min-width: 768px) {
+  .loan-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field-span-2 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .form-header {
+    flex-direction: column;
+  }
+
+  .form-actions {
+    width: 100%;
+  }
+}

@@ -1,4 +1,4 @@
-﻿using digital_lc.Model;
+using digital_lc.Model;
 using Microsoft.EntityFrameworkCore;
 
 namespace digital_lc.Mapping;
@@ -51,6 +51,32 @@ public static class UsersMap
 
             entity.Property(e => e.UpdatedDate)
                 .HasColumnName("updated_date");
+
+            // Exporter fields
+            entity.Property(e => e.CompanyName)
+                .HasColumnName("company_name")
+                .HasMaxLength(255);
+
+            entity.Property(e => e.IECCode)
+                .HasColumnName("iec_code")
+                .HasMaxLength(50);
+
+            entity.Property(e => e.Country)
+                .HasColumnName("country")
+                .HasMaxLength(100);
+
+            // Bank fields
+            entity.Property(e => e.BankName)
+                .HasColumnName("bank_name")
+                .HasMaxLength(255);
+
+            entity.Property(e => e.Branch)
+                .HasColumnName("branch")
+                .HasMaxLength(255);
+
+            entity.Property(e => e.SwiftCode)
+                .HasColumnName("swift_code")
+                .HasMaxLength(50);
         });
     }
 }

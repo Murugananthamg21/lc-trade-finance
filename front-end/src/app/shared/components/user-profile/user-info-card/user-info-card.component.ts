@@ -1,47 +1,62 @@
-import { Component } from '@angular/core';
-import { ModalService } from '../../../services/modal.service';
+import { DatePipe } from '@angular/common';
+import { Component, Input } from '@angular/core';
+import { CurrentUserProfile } from '../../../models/current-user.model';
 
-import { InputFieldComponent } from '../../form/input/input-field.component';
-import { ButtonComponent } from '../../ui/button/button.component';
-import { LabelComponent } from '../../form/label/label.component';
-import { ModalComponent } from '../../ui/modal/modal.component';
+interface ProfileField {
+  label: string;
+  value: string;
+}
 
 @Component({
   selector: 'app-user-info-card',
   imports: [
-    InputFieldComponent,
-    ButtonComponent,
-    LabelComponent,
-    ModalComponent
-],
+    DatePipe
+  ],
   templateUrl: './user-info-card.component.html',
   styles: ``
 })
 export class UserInfoCardComponent {
+  @Input() user: CurrentUserProfile | null = null;
 
-  constructor(public modal: ModalService) {}
+  get profileFields(): ProfileField[] {
+    if (!this.user) {
+      return [];
+    }
 
-  isOpen = false;
-  openModal() { this.isOpen = true; }
-  closeModal() { this.isOpen = false; }
+    const commonFields: ProfileField[] = [
+      { label: 'Full Name', value: this.formatValue(this.user.fullName) },
+      { label: 'Role', value: this.formatValue(this.user.role) },
+      { label: 'Email Address', value: this.formatValue(this.user.email) },
+      { label: 'Status', value: this.user.isActive ? 'Active' : 'Inactive' },
+      { label: 'Created Date', value: this.formatDate(this.user.createDate) },
+    ];
 
-  user = {
-    firstName: 'Musharof',
-    lastName: 'Chowdhury',
-    email: 'randomuser@pimjo.com',
-    phone: '+09 363 398 46',
-    bio: 'Team Manager',
-    social: {
-      facebook: 'https://www.facebook.com/PimjoHQ',
-      x: 'https://x.com/PimjoHQ',
-      linkedin: 'https://www.linkedin.com/company/pimjo',
-      instagram: 'https://instagram.com/PimjoHQ',
-    },
-  };
+    if (this.user.role === 'Exporter') {
+      return [
+        ...commonFields,
+        { label: 'Company Name', value: this.formatValue(this.user.companyName) },
+        { label: 'IEC Code', value: this.formatValue(this.user.iecCode) },
+        { label: 'Country', value: this.formatValue(this.user.country) },
+      ];
+    }
 
-  handleSave() {
-    // Handle save logic here
-    console.log('Saving changes...');
-    this.modal.closeModal();
+    if (this.user.role === 'Bank') {
+      return [
+        ...commonFields,
+        { label: 'Bank Name', value: this.formatValue(this.user.bankName) },
+        { label: 'Branch', value: this.formatValue(this.user.branch) },
+        { label: 'Swift Code', value: this.formatValue(this.user.swiftCode) },
+      ];
+    }
+
+    return commonFields;
+  }
+
+  private formatValue(value: string | null | undefined): string {
+    return value?.trim() || '-';
+  }
+
+  private formatDate(value: string | null | undefined): string {
+    return value ? value : '-';
   }
 }

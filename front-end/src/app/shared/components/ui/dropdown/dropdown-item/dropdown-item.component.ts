@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-dropdown-item',
+  standalone: true,
   templateUrl: './dropdown-item.component.html',
   imports: [CommonModule, RouterModule]
 })

@@ -1,0 +1,301 @@
+<app-page-breadcrumb pageTitle="Loan Details" />
+
+<section class="loan-details-page">
+  @if (isLoading) {
+    <div class="state-card">
+      <h3>Loading loan details...</h3>
+      <p>Please wait while the loan information is being fetched.</p>
+    </div>
+  } @else if (loanDetails; as loan) {
+    <div class="page-hero">
+      <div>
+        <p class="eyebrow">Bank Review Desk</p>
+        <h1 class="page-title">{{ loan.lcNumber || 'Loan Details' }}</h1>
+        <p class="page-copy">{{ loan.importerName }} | {{ loan.importerCountry }}</p>
+      </div>
+
+      <div class="hero-actions">
+        <span class="status-pill" [class]="loan.status === 'Approved' ? 'status-approved' : loan.status === 'Rejected' ? 'status-rejected' : loan.status === 'Under Review' ? 'status-review' : 'status-pending'">
+          {{ loan.status }}
+        </span>
+        <button type="button" class="offer-button" (click)="openOfferModal()">Your Offer</button>
+        <button type="button" class="back-button" (click)="backToList()">Back to List</button>
+      </div>
+    </div>
+
+    <div class="summary-strip">
+      <article class="summary-card">
+        <span class="summary-label">Amount</span>
+        <strong class="summary-value">
+          {{ loan.amount | currency : loan.currency : 'symbol' : '1.0-0' }}
+        </strong>
+      </article>
+
+      <article class="summary-card">
+        <span class="summary-label">Shipment Date</span>
+        <strong class="summary-value">{{ loan.shipmentDate | date : 'dd MMM yyyy' }}</strong>
+      </article>
+
+      <article class="summary-card">
+        <span class="summary-label">Expiry Date</span>
+        <strong class="summary-value">{{ loan.expiryDate | date : 'dd MMM yyyy' }}</strong>
+      </article>
+
+      <article class="summary-card">
+        <span class="summary-label">Documents</span>
+        <strong class="summary-value">{{ documentCount }}</strong>
+      </article>
+    </div>
+
+    <div class="details-grid">
+      <section class="details-card">
+        <div class="section-header">
+          <p class="eyebrow">Section 1</p>
+          <h2>Loan Info</h2>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">LC Number</span>
+            <span class="info-value">{{ loan.lcNumber || '-' }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Importer Name</span>
+            <span class="info-value">{{ loan.importerName }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Importer Country</span>
+            <span class="info-value">{{ loan.importerCountry }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Currency</span>
+            <span class="info-value">{{ loan.currency }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Requested Amount</span>
+            <span class="info-value">
+              {{ loan.amount | currency : loan.currency : 'symbol' : '1.0-0' }}
+            </span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Status</span>
+            <span class="info-value">{{ loan.status }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Shipment Date</span>
+            <span class="info-value">{{ loan.shipmentDate | date : 'dd MMM yyyy, hh:mm a' }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Expiry Date</span>
+            <span class="info-value">{{ loan.expiryDate | date : 'dd MMM yyyy, hh:mm a' }}</span>
+          </div>
+
+          <div class="info-item info-item-wide">
+            <span class="info-label">Product Description</span>
+            <span class="info-value">{{ loan.productDescription }}</span>
+          </div>
+
+          <div class="info-item info-item-wide">
+            <span class="info-label">Created At</span>
+            <span class="info-value">{{ loan.createdAt | date : 'dd MMM yyyy, hh:mm a' }}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="details-card">
+        <div class="section-header">
+          <p class="eyebrow">Section 2</p>
+          <h2>Exporter Info</h2>
+        </div>
+
+        @if (loan.exporter; as exporter) {
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">Full Name</span>
+              <span class="info-value">{{ exporter.fullName || '-' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Email</span>
+              <span class="info-value">{{ exporter.email || '-' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Company Name</span>
+              <span class="info-value">{{ exporter.companyName || '-' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">IEC Code</span>
+              <span class="info-value">{{ exporter.iecCode || '-' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Country</span>
+              <span class="info-value">{{ exporter.country || '-' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Role</span>
+              <span class="info-value">{{ exporter.role || '-' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Account Status</span>
+              <span class="info-value">{{ exporter.isActive ? 'Active' : 'Inactive' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Joined On</span>
+              <span class="info-value">{{ exporter.createDate | date : 'dd MMM yyyy, hh:mm a' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Bank Name</span>
+              <span class="info-value">{{ exporter.bankName || '-' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Branch</span>
+              <span class="info-value">{{ exporter.branch || '-' }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Swift Code</span>
+              <span class="info-value">{{ exporter.swiftCode || '-' }}</span>
+            </div>
+          </div>
+        } @else {
+          <div class="section-empty">
+            <p>Exporter information is not available for this loan.</p>
+          </div>
+        }
+      </section>
+
+      <section class="details-card details-card-wide">
+        <div class="section-header">
+          <p class="eyebrow">Section 3</p>
+          <h2>Documents</h2>
+        </div>
+
+        @if (loan.documents.length) {
+          <div class="documents-grid">
+            @for (document of loan.documents; track document.filePath) {
+              <article class="document-card">
+                <div class="document-top">
+                  <span class="document-badge">{{ getDocumentTitle(document.documentType) }}</span>
+                </div>
+
+                <div class="document-body">
+                  <p class="document-meta">
+                    Uploaded {{ document.uploadedAt | date : 'dd MMM yyyy, hh:mm a' }}
+                  </p>
+                </div>
+
+                <div class="document-actions">
+                  <button type="button" class="document-button document-button-secondary" (click)="viewDocument(document.filePath)">
+                    View
+                  </button>
+                  <button type="button" class="document-button" (click)="downloadDocument(document.filePath, document.documentType)">
+                    Download
+                  </button>
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="section-empty">
+            <p>No documents were uploaded for this loan.</p>
+          </div>
+        }
+      </section>
+    </div>
+
+    <app-modal
+      [isOpen]="isOfferModalOpen"
+      (close)="closeOfferModal()"
+      className="relative w-full m-5 sm:m-0 max-w-[720px] rounded-3xl bg-white p-6 lg:p-8"
+    >
+      <form [formGroup]="offerForm" (ngSubmit)="submitOffer()" class="offer-form">
+        <div class="offer-header">
+          <div>
+            <p class="eyebrow">Bank Offer</p>
+            <h3>Submit Offer</h3>
+            <p class="offer-copy">Review the loan basics and complete your offer details.</p>
+          </div>
+        </div>
+
+        <div class="offer-summary">
+          <div class="offer-summary-item">
+            <span class="info-label">LC Number</span>
+            <span class="info-value">{{ loan.lcNumber || '-' }}</span>
+          </div>
+          <div class="offer-summary-item">
+            <span class="info-label">Currency</span>
+            <span class="info-value">{{ loan.currency }}</span>
+          </div>
+          <div class="offer-summary-item">
+            <span class="info-label">Request Amount</span>
+            <span class="info-value">
+              {{ loan.amount | currency : loan.currency : 'symbol' : '1.0-0' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="offer-fields">
+          <div class="offer-field">
+            <label for="interestRate">Interest Rate</label>
+            <input id="interestRate" type="number" min="0" step="0.01" formControlName="interestRate" />
+            @if (isOfferFieldInvalid('interestRate')) {
+              <span class="field-error">Enter a valid interest rate.</span>
+            }
+          </div>
+
+          <div class="offer-field">
+            <label for="amountOffered">Amount Offered</label>
+            <input id="amountOffered" type="number" min="1" step="0.01" formControlName="amountOffered" />
+            @if (isOfferFieldInvalid('amountOffered')) {
+              <span class="field-error">Enter a valid offered amount.</span>
+            }
+          </div>
+
+          <div class="offer-field">
+            <label for="processingFee">Processing Fee</label>
+            <input id="processingFee" type="number" min="0" step="0.01" formControlName="processingFee" />
+            @if (isOfferFieldInvalid('processingFee')) {
+              <span class="field-error">Enter a valid processing fee.</span>
+            }
+          </div>
+
+          <div class="offer-field">
+            <label for="validUntil">Valid Until</label>
+            <input id="validUntil" type="datetime-local" formControlName="validUntil" />
+            @if (isOfferFieldInvalid('validUntil')) {
+              <span class="field-error">Choose the offer validity date.</span>
+            }
+          </div>
+        </div>
+
+        <div class="offer-actions">
+          <button type="button" class="offer-cancel-button" (click)="closeOfferModal()">Cancel</button>
+          <button type="submit" class="offer-submit-button" [disabled]="isSubmittingOffer">
+            {{ isSubmittingOffer ? 'Submitting...' : 'Submit Offer' }}
+          </button>
+        </div>
+      </form>
+    </app-modal>
+  } @else {
+    <div class="state-card">
+      <h3>Loan details unavailable</h3>
+      <p>We could not load this loan record right now.</p>
+      <button type="button" class="back-button" (click)="backToList()">Back to List</button>
+    </div>
+  }
+</section>

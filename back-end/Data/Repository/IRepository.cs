@@ -17,6 +17,8 @@ namespace digital_lc.Data.Repository
         T Insert(T entity);
         Task<T> InsertAsync(T entity);
 
+
+        Task<List<T>> AddRangeAsync(List<T> entities);
         IEnumerable<T> Insert(IEnumerable<T> entities);
         Task<IEnumerable<T>> InsertAsync(IEnumerable<T> entities);
 

@@ -2,8 +2,8 @@
 
 public class CreateLcRequestDto
 {
-    public int ExporterId { get; set; }
 
+    public string LcNumber { get; set; }
     public string ImporterName { get; set; }
 
     public string ImporterCountry { get; set; }
@@ -17,4 +17,8 @@ public class CreateLcRequestDto
     public DateTime ShipmentDate { get; set; }
 
     public DateTime ExpiryDate { get; set; }
+
+    public IFormFile? LcDocument { get; set; } = null;
+    public IFormFile? InvoiceDocument { get; set; } = null;
+    public List<IFormFile> SupportingDocuments { get; set; }
 }

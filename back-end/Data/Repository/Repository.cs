@@ -38,6 +38,16 @@ public class Repository<T>(AppDbContext context) : IRepository<T> where T : clas
             PageSize = parameters.PageSize
         };
     }
+    public virtual async Task<List<T>> AddRangeAsync(List<T> entities)
+    {
+        if (entities == null || !entities.Any())
+            throw new ArgumentException("Entities list cannot be null or empty", nameof(entities));
+
+        await this.Entities.AddRangeAsync(entities);
+        await _context.SaveChangesAsync();
+
+        return entities;
+    }
 
 
     #region OrFilters

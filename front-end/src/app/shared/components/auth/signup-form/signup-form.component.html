@@ -36,48 +36,73 @@
     <form>
       <div class="space-y-5">
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <!-- First Name -->
-          <div class="sm:col-span-1">
+          <div class="sm:col-span-2">
             <app-label>
-              Company Name<span class="text-error-500">*</span>
+              Full Name<span class="text-error-500">*</span>
             </app-label>
-            <app-input-field type="text" [value]="fname" id="fname" name="fname" placeholder="Enter your first name" />
-          </div>
-          <div class="sm:col-span-1">
-            <app-label>
-              Phone Number<span class="text-error-500">*</span>
-            </app-label>
-            <app-input-field type="tel" name="phone" placeholder="Enter phone number" />
+            <app-input-field type="text" [(value)]="fullName" id="fullName" name="fullName" placeholder="Enter your full name" />
           </div>
 
-          <!-- Last Name -->
-          <div class="sm:col-span-1">
+          <!-- Email -->
+          <div class="sm:col-span-2">
             <app-label>
-              Country<span class="text-error-500">*</span>
+              Email <span class="text-error-500">*</span>
             </app-label>
-            <app-input-field type="text" [value]="lname" id="lname" name="lname" placeholder="Enter your country" />
+            <app-input-field type="email" [(value)]="email" id="email" name="email" placeholder="Enter your email" />
           </div>
 
-          <div class="sm:col-span-1">
-            <app-label>
-              Address<span class="text-error-500">*</span>
-            </app-label>
-            <app-input-field type="text" [value]="lname" id="lname" name="lname" placeholder="Enter your Address" />
-          </div>
-        </div>
-        <!-- Email -->
-        <div>
-          <app-label>
-            Email <span class="text-error-500">*</span>
-          </app-label>
-          <app-input-field type="email" [value]="email" id="email" name="email" placeholder="Enter your email" />
+          @if (isExporter) {
+            <!-- Exporter specific fields -->
+            <div class="sm:col-span-1">
+              <app-label>
+                Company Name<span class="text-error-500">*</span>
+              </app-label>
+              <app-input-field type="text" [(value)]="companyName" id="companyName" name="companyName" placeholder="Enter your company name" />
+            </div>
+
+            <div class="sm:col-span-1">
+              <app-label>
+                IEC Code<span class="text-error-500">*</span>
+              </app-label>
+              <app-input-field type="text" [(value)]="iecCode" name="iecCode" placeholder="Enter IEC Code" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <app-label>
+                Country<span class="text-error-500">*</span>
+              </app-label>
+              <app-input-field type="text" [(value)]="country" id="country" name="country" placeholder="Enter your country" />
+            </div>
+          } @else {
+            <!-- Bank specific fields -->
+            <div class="sm:col-span-1">
+              <app-label>
+                Bank Name<span class="text-error-500">*</span>
+              </app-label>
+              <app-input-field type="text" [(value)]="bankName" id="bankName" name="bankName" placeholder="Enter your bank name" />
+            </div>
+
+            <div class="sm:col-span-1">
+              <app-label>
+                Branch<span class="text-error-500">*</span>
+              </app-label>
+              <app-input-field type="text" [(value)]="branch" name="branch" placeholder="Enter your branch" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <app-label>
+                SWIFT Code<span class="text-error-500">*</span>
+              </app-label>
+              <app-input-field type="text" [(value)]="swiftCode" id="swiftCode" name="swiftCode" placeholder="Enter SWIFT Code" />
+            </div>
+          }
         </div>
         <!-- Password -->
         <div>
           <app-label>Password <span class="text-error-500">*</span></app-label>
           <div class="relative">
             <app-input-field [type]="showPassword ? 'text' : 'password'" placeholder="Enter your password"
-              [value]="password" name="password" class="form-input" required />
+              [(value)]="password" name="password" class="form-input" required />
             <span (click)="togglePasswordVisibility()"
               class="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2">
               @if (showPassword) {
@@ -102,11 +127,24 @@
         <div class="flex items-center gap-3">
 
         </div>
+
+        <!-- Messages -->
+        @if (errorMessage) {
+        <div class="p-3 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+          {{ errorMessage }}
+        </div>
+        }
+        @if (successMessage) {
+        <div class="p-3 mb-4 text-sm text-green-800 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400" role="alert">
+          {{ successMessage }}
+        </div>
+        }
+
         <!-- Button -->
         <div>
-          <button
-            class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
-            Sign Up
+          <button (click)="onSignUp($event)" [disabled]="isLoading"
+            class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600 disabled:opacity-50">
+            {{ isLoading ? 'Signing Up...' : 'Sign Up' }}
           </button>
         </div>
       </div>

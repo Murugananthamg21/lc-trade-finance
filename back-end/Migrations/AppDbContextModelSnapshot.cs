@@ -237,6 +237,17 @@ namespace digital_lc.Migrations
                         .HasColumnType("character varying(255)")
                         .HasColumnName("importer_name");
 
+                    b.Property<bool?>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_deleted");
+
+                    b.Property<string>("LcNumber")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("lc_number");
+
                     b.Property<string>("ProductDescription")
                         .IsRequired()
                         .HasColumnType("text")
@@ -298,6 +309,26 @@ namespace digital_lc.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("BankName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("bank_name");
+
+                    b.Property<string>("Branch")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("branch");
+
+                    b.Property<string>("CompanyName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("company_name");
+
+                    b.Property<string>("Country")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("country");
+
                     b.Property<DateTime?>("CreateDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_date");
@@ -313,6 +344,11 @@ namespace digital_lc.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)")
                         .HasColumnName("full_name");
+
+                    b.Property<string>("IECCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("iec_code");
 
                     b.Property<bool>("IsActive")
                         .ValueGeneratedOnAdd()
@@ -335,6 +371,11 @@ namespace digital_lc.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("role");
+
+                    b.Property<string>("SwiftCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("swift_code");
 
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("timestamp with time zone")

@@ -1,0 +1,86 @@
+<div class="space-y-6">
+  <section class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]">
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Financiers</h2>
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          Bank users from <code>/api/auth/users-list/bank</code>
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-white/[0.04]"
+        (click)="loadFinanciers()"
+      >
+        Refresh
+      </button>
+    </div>
+
+    @if (errorMessage) {
+      <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 dark:border-red-900/40 dark:bg-red-500/10 dark:text-red-300">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <div class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
+          <thead class="bg-gray-50 dark:bg-gray-900/50">
+            <tr>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Full Name</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Email</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Bank Name</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Branch</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Country</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Swift Code</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Status</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-gray-200 bg-white dark:divide-gray-800 dark:bg-transparent">
+            @if (isLoading) {
+              <tr>
+                <td colspan="7" class="px-4 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                  Loading financiers...
+                </td>
+              </tr>
+            } @else if (financiers.length === 0) {
+              <tr>
+                <td colspan="7" class="px-4 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                  No financiers found.
+                </td>
+              </tr>
+            } @else {
+              @for (financier of financiers; track financier.email) {
+                <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02]">
+                  <td class="px-4 py-3 text-sm font-medium text-gray-900 dark:text-white">{{ financier.fullName }}</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{{ financier.email }}</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{{ financier.bankName }}</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{{ financier.branch }}</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{{ financier.country || '-' }}</td>
+                  <td class="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{{ financier.swiftCode }}</td>
+                  <td class="px-4 py-3 text-sm">
+                    <span
+                      class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold"
+                      [class.bg-green-100]="financier.isActive"
+                      [class.text-green-700]="financier.isActive"
+                      [class.dark:bg-green-500/15]="financier.isActive"
+                      [class.dark:text-green-300]="financier.isActive"
+                      [class.bg-red-100]="!financier.isActive"
+                      [class.text-red-700]="!financier.isActive"
+                      [class.dark:bg-red-500/15]="!financier.isActive"
+                      [class.dark:text-red-300]="!financier.isActive"
+                    >
+                      {{ financier.isActive ? 'Active' : 'Inactive' }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>

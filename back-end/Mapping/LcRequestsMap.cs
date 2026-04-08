@@ -20,6 +20,9 @@ public static class LcRequestsMap
             entity.Property(e => e.ExporterId)
                 .HasColumnName("exporter_id");
 
+            entity.Property(e => e.LcNumber)
+               .HasColumnName("lc_number");
+
             entity.Property(e => e.ImporterName)
                 .HasColumnName("importer_name")
                 .HasMaxLength(255);
@@ -50,6 +53,25 @@ public static class LcRequestsMap
 
             entity.Property(e => e.CreatedAt)
                 .HasColumnName("created_at");
+
+            entity.Property(e => e.IsDeleted)
+                .HasDefaultValue(false).HasColumnName("is_deleted");
+
+            entity.HasOne(e => e.Exporter)
+                 .WithMany()
+                 .HasForeignKey(e => e.ExporterId)
+                 .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasMany(e => e.Documents)
+                  .WithOne(d => d.LcRequest)
+                  .HasForeignKey(d => d.LcRequestId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasMany(e => e.BankOffers)
+                  .WithOne(d => d.LcRequest)
+                  .HasForeignKey(d => d.LcRequestId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
         });
     }
 }
